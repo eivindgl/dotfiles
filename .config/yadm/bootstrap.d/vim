@@ -1,0 +1,10 @@
+#!/bin/bash
+
+USE_VIM=false
+
+if [ "$USE_VIM" = true ] && command -v vim >/dev/null 2>&1; then
+  echo "Bootstraping Vim"
+  vim '+PlugUpdate' '+PlugClean!' '+PlugUpdate' '+qall'
+else
+  echo "Skipping Vim initialization (likely due to flag set in bootstrap script)"
+fi
