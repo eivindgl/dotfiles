@@ -58,7 +58,7 @@ local function vsplit_preview()
 end
 
 -- global
-vim.api.nvim_set_keymap("n", "<C-h>", ":NvimTreeToggle<cr>", {silent = true, noremap = true})
+vim.api.nvim_set_keymap("n", "<C-V>", ":NvimTreeToggle<cr>", {silent = true, noremap = true})
 
 -- on_attach
 vim.keymap.set("n", "l", edit_or_open,          opts("Edit Or Open"))
