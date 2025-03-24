@@ -7,6 +7,36 @@ return {
     },
 
     {
+        -- Formatter referenced here:
+        -- https://bread-man88.github.io/blog/programming/2025/03/14/simple-nvim-config.html
+      "stevearc/conform.nvim"
+    },
+
+    {
+        "junegunn/fzf",
+        build = ":call fzf#install()",
+    },
+{
+  "junegunn/fzf.vim",
+  dependencies = { "junegunn/fzf" }
+},
+
+    {
+        "neovim/nvim-lspconfig",
+        dependencies = {
+    -- Automatically install LSPs
+    "williamboman/mason.nvim",
+    "williamboman/mason-lspconfig.nvim",
+    
+    -- LSP status and UI improvements
+    "j-hui/fidget.nvim",
+    
+    -- Additional lua configuration for nvim
+    "folke/neodev.nvim",
+  },
+    },
+
+    {
         "shaunsingh/nord.nvim",
         lazy = false, -- make sure we load this during startup if it is your main colorscheme
         priority = 1000, -- make sure to load this before all the other start plugins
@@ -52,6 +82,9 @@ return {
       dependencies = {
         "hrsh7th/cmp-nvim-lsp",
         "hrsh7th/cmp-buffer",
+        "hrsh7th/cmp-path",
+        "saadparwaiz1/cmp_luasnip",
+        "L3MON4D3/LuaSnip",
       },
       config = function()
         -- ...
