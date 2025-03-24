@@ -35,6 +35,78 @@ return {
     "folke/neodev.nvim",
   },
     },
+    {
+        "tpope/vim-surround",
+    },
+    {
+        "tpope/vim-fugitive",
+        keys = {
+    -- Main fugitive commands
+    { "<leader>gs", ":Git<CR>", desc = "Git status (fugitive)" },
+    { "<leader>gc", ":Git commit<CR>", desc = "Git commit" },
+    { "<leader>gp", ":Git push<CR>", desc = "Git push" },
+    { "<leader>gl", ":Git pull<CR>", desc = "Git pull" },
+    { "<leader>gf", ":Git fetch<CR>", desc = "Git fetch" },
+    
+    -- Branch operations
+    { "<leader>gb", ":Git branch<CR>", desc = "Git branches" },
+    { "<leader>gco", ":Git checkout ", desc = "Git checkout" },
+    { "<leader>gcb", ":Git checkout -b ", desc = "Git checkout new branch" },
+    
+    -- Diff commands
+    { "<leader>gd", ":Gdiffsplit<CR>", desc = "Git diff" },
+    { "<leader>gds", ":Gdiffsplit HEAD<CR>", desc = "Git diff staged" },
+    
+    -- Blame
+    { "<leader>gbl", ":Git blame<CR>", desc = "Git blame" },
+    
+    -- Log commands
+    { "<leader>glo", ":Git log<CR>", desc = "Git log" },
+    { "<leader>glg", ":Git log --graph --oneline<CR>", desc = "Git log graph" },
+    
+    -- Conflict resolution helpers
+    { "<leader>gj", ":diffget //3<CR>", desc = "Get diff from right (merge)" },
+    { "<leader>gk", ":diffget //2<CR>", desc = "Get diff from left (merge)" },
+    
+    -- Browse on GitHub/GitLab (requires fugitive and rhubarb)
+    { "<leader>go", ":GBrowse<CR>", desc = "Open in browser" },
+  },
+  dependencies = {
+    -- Optional: Add rhubarb for GitHub integration
+    "tpope/vim-rhubarb",
+  },
+  config = function()
+    -- Additional configuration for Fugitive
+    
+    -- Auto-delete fugitive buffers when you navigate away from them
+    vim.api.nvim_create_autocmd("BufReadPost", {
+      pattern = "fugitive://*",
+      command = "set bufhidden=delete"
+    })
+    
+    -- Enhance the commit message experience
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "gitcommit",
+      callback = function()
+        -- Spell checking for commit messages
+        vim.opt_local.spell = true
+        -- Start in insert mode for commit messages
+        vim.cmd("startinsert")
+        -- Move cursor to the beginning of the file
+        vim.api.nvim_win_set_cursor(0, {1, 0})
+      end
+    })
+    
+    -- Create custom commands for common workflows
+    vim.api.nvim_create_user_command("Greview", "Git! diff --staged", {})
+    vim.api.nvim_create_user_command("Gdiff", "Gdiffsplit", {})
+    vim.api.nvim_create_user_command("Gstash", "Git! stash", {})
+    vim.api.nvim_create_user_command("Gstashpop", "Git! stash pop", {})
+  end,
+    },
+    {
+        "mbbill/undotree",
+    },
 
     {
         "shaunsingh/nord.nvim",
@@ -49,7 +121,24 @@ return {
 
     -- I have a separate config.mappings file where I require which-key.
     -- With lazy the plugin will be automatically loaded when it is required somewhere
-    { "folke/which-key.nvim", lazy = true },
+    { 
+"folke/which-key.nvim",
+  event = "VeryLazy",
+  opts = {
+    -- your configuration comes here
+    -- or leave it empty to use the default settings
+    -- refer to the configuration section below
+  },
+  keys = {
+    {
+      "<leader>?",
+      function()
+        require("which-key").show({ global = false })
+      end,
+      desc = "Buffer Local Keymaps (which-key)",
+    },
+  },
+    },
   
     {
       "nvim-neorg/neorg",
