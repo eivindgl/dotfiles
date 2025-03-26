@@ -20,7 +20,7 @@ vim.keymap.set("n", "<leader>E", ":NvimTreeFindFile<CR>", { silent = true, desc 
 
 -- Fuzzy finding (FZF)
 vim.keymap.set("n", "<leader>f", ":Files!<CR>", { silent = true, desc = "FZF Files" })
-vim.keymap.set("n", "<leader>g", ":RG!<CR>", { silent = true, desc = "FZF Ripgrep" })
+vim.keymap.set("n", "<leader>s", ":RG!<CR>", { silent = true, desc = "FZF Ripgrep" })
 vim.keymap.set("n", "<leader>b", ":Buffers!<CR>", { silent = true, desc = "FZF Buffers" })
 vim.keymap.set("n", "<leader>h", ":History!<CR>", { silent = true, desc = "FZF File History" })
 vim.keymap.set("n", "<leader>:", ":History:!<CR>", { silent = true, desc = "FZF Command History" })
